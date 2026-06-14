@@ -1,0 +1,58 @@
+# Build outputs
+bin/
+dist/
+build/
+coverage/
+*.out
+*.test
+
+# Local executable builds
+/gatewire
+/gatewire-server
+/gwire
+/dashboard
+/mytunnel
+/mytunnel-server
+*.exe
+
+# Runtime state
+data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.log
+*.pid
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.crt
+server.key
+server.crt
+.gatewire/
+
+# Generated / temporary artifacts
+downloads/
+tmp/
+*.tmp
+*.bak
+patch_*.py
+t-styles.txt
+tunnels_v*.py
+redesign_*.py
+
+# Go cache and workspace files
+.gocache/
+vendor/
+go.work
+go.work.sum
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  gatewire-server:
+    build: .
+    ports:
+      - "4443:4443"   # Control
+      - "4444:4444"   # Data
+      - "80:80"       # HTTP
+      - "443:443"     # HTTPS
+      - "20000-20100:20000-20100"  # TCP pool (reduced range for compose)
+    environment:
+      - GATEWIRE_TOKEN=${GATEWIRE_TOKEN:?set GATEWIRE_TOKEN to a generated token before running docker compose}
+    command: >
+      --control :4443
+      --data :4444
+      --http :80
+      --https :443
+      --domain localhost
+      --tokens ${GATEWIRE_TOKEN}
+      --tcp-min 20000
+      --tcp-max 20100
+    volumes:
+      - ./server.crt:/certs/server.crt:ro
+      - ./server.key:/certs/server.key:ro
+    restart: unless-stopped
+
+  # Example: local web service to tunnel
+  demo-web:
+    image: nginx:alpine
+    ports:
+      - "3000:80"
